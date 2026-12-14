@@ -1,47 +1,34 @@
-# Joplin vs Logseq vs Trilium Notes for a 3-10 person research-and-writing team
+# Joplin vs Logseq vs Trilium Notes: brief for a small team
 
-*Based on research notes dated 2026-12-14. [inference] marks interpretation, not documented fact.*
+Date: 2026-12-14. Bracketed IDs refer to `research/notes.md`, where each ID carries its source URL. Items marked *(inference)* are the researcher's reading, not a source statement.
 
 ## Bottom line
 
-**Choose Joplin with Joplin Cloud sharing for now.** It is the only one of the three with documented, non-beta shared notebooks. The researcher shares a notebook, the writer accepts it on their next sync, and changes are visible to everyone with access [3]. Trade-offs: sharing works through sync, not real-time co-editing [3]. Backlinks need third-party plugins. The docs do not say whether clipped notes keep their source URL [14], so the researcher should paste the source link into every note.
-
-**Logseq** has the best model for linking facts to sources (typed Url properties, backlinks) and real-time collaboration [5]. However, that is only in the DB version, which is beta, with real-time collaboration in alpha and a "data loss is possible" warning [6]. Revisit it once it is stable. **Trilium** is single-user by design [9]. It suits one researcher's private archive, not a shared team workspace.
+Of the three, only Joplin offers notebook sharing with edit/view permissions in a stable release, but team use is paid [J4, J13, J15]. Logseq collaboration exists only as early-stage (alpha) RTC [L4, L13]. Trilium is designed for a single user [T12].
 
 ## Comparison
 
-| | Joplin | Logseq | Trilium |
+| | Joplin | Logseq | Trilium Notes |
 |---|---|---|---|
-| License | AGPL-3.0-or-later [15]; Joplin Server: personal non-commercial use only without written permission [1] | AGPL-3.0 [6] | AGPL-3.0 [8] |
-| Maintenance | Active; v3.7.24 (19 Nov 2026) [2] | DB version beta (2.0.4, 4 Dec 2026) [16]; OG line gets fixes only [7] | Very active; v0.108.1 (11 Dec 2026) [10] |
-| Team collaboration | Shared notebooks via Joplin Cloud; no real-time co-editing [3] | Real-time collaboration via paid, invite-gated Sync (DB graphs) [5][7] | Single-user; multi-user PR closed unmerged [9][11] |
-| Sync / encryption | Cloud, Nextcloud, S3, WebDAV, Dropbox, OneDrive; E2EE [4] | E2EE Sync, self-hostable [5][7] | Self-hosted server required; per-note encryption, metadata not encrypted [12] |
-| Source tracking | Web clipper, desktop app must run [14]; backlinks via third-party plugins only | Url property, backlinks; no official clipper found [5] | Official clipper (`#pageUrl` on PDFs); automatic backlinks [13] |
+| License | AGPL-3.0+; Joplin Server under a personal, non-commercial license [J1, J3] | AGPL-3.0 [L1] | AGPL-3.0+ [T1] |
+| Team collaboration | Shared notebooks with permissions via Cloud Teams (EUR 7.99/user/month) or Server Business (EUR 30-40/user/year) [J12-J15] | File-graph Sync is single-user [L12]; DB-graph RTC is alpha, for active backers [L4, L5, L13] | Single-user by design; read-only public publishing only [T12, T14] |
+| Sync | Joplin Cloud, Nextcloud, S3, WebDAV, Dropbox, OneDrive, local; self-hostable server [J7, J8] | Paid beta Logseq Sync ($5/$15 backers) [L10]; no self-hosted DB sync per community posts [L16] | Own sync server only; cloud folders can corrupt the database [T7, T8] |
+| E2EE | Notes, notebooks, tags, attachments; opt-in; password unrecoverable [J9] | Sync graphs encrypted with a per-graph password [L11] | Per-note "protected notes" only; other notes unencrypted on the sync server [T10, T11] |
+| Platforms | Windows, macOS, Linux, Android, iOS; web app on Cloud plans [J5, J6] | Desktop, web, mobile; native mobile apps in testing [L6, L7] | Windows, macOS, Linux, server/web, Android; iOS via third-party client [T6] |
+| Maturity | Stable v3.7.24, 19 Nov 2026 [J4] | Only beta-labeled builds shown; latest 2.0.4 beta, 4 Dec 2026 [L2, L3] | v0.108.1, 11 Dec 2026 [T5] |
+| Main limitation | Free self-hosted server not licensed for commercial use *(inference)* [J18] | "Data loss is possible" in DB/RTC; backups advised [L4] | No shared editing between members *(inference)* [T17] |
 
-## Risks and unverified items
+## Recommendation
 
-- **Joplin, unverified:** whether self-hosted Joplin Server supports notebook sharing. The sharing page mentions only Joplin Cloud, and the server help page returned 404 [3]. Cloud Teams pricing and seat limits were not checked.
-- **Joplin, conflicting docs:** the Teams plan lists "Can view" and "Can view and edit", but the FAQ says recipients have full read/write/delete access [3].
-- **Joplin, licensing:** the Server license bars commercial use without written permission. This matters for a company team [1] [inference].
-- **Logseq, unverified:** Sync pricing beyond "$15/month sponsors", seat limits, whether self-hosted sync is free, and any role model (for example read-only users) [7].
-- **Logseq:** DB-graph Markdown export drops properties and timestamps [5].
-- **Trilium:** a team would have to share one login [inference]. Desktop and server versions must be upgraded together [8]. Encryption cipher is unclear (AES-128 in the user guide vs AES-256 reportedly in the unopened developer doc) [12].
+- **Company team needing shared notebooks: Joplin.** Use Cloud Teams for hosted service with read-only permissions (minimum 2 users) [J12, J13], or Server Business to self-host (14-day trial, PostgreSQL recommended) [J14, J15]. Budget for licenses: the free server does not cover commercial use *(inference)* [J18]. Plan E2EE rollout, since enabling it on several devices at once can create multiple keys [J10].
+- **Solo-style knowledge base: Trilium.** Actively released [T5], scriptable with a REST API [T15], and able to publish read-only pages to colleagues [T14]. Each person needs a separate instance *(inference)* [T13, T17].
+- **Outliner/graph notes, pilot only: Logseq.** Treat RTC as early-stage; keep backups and do not make it the team's only store [L4, L13, L17].
 
-## Sources
+## Not confirmed
 
-1. https://github.com/laurent22/joplin/blob/dev/packages/server/LICENSE.md
-2. https://github.com/laurent22/joplin/releases
-3. https://joplinapp.org/help/apps/share_notebook
-4. https://joplinapp.org/help/apps/sync
-5. https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-6. https://github.com/logseq/logseq
-7. https://logseq.io/p/e3YDyX5AYr
-8. https://github.com/TriliumNext/Trilium
-9. https://docs.triliumnotes.org/user-guide/faq
-10. https://github.com/TriliumNext/Trilium/releases
-11. https://github.com/TriliumNext/Trilium/pull/7441
-12. https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes
-13. https://docs.triliumnotes.org/user-guide/setup/web-clipper
-14. https://joplinapp.org/help/apps/clipper
-15. https://raw.githubusercontent.com/laurent22/joplin/dev/LICENSE
-16. https://github.com/logseq/logseq/releases
+- Whether the free self-hosted Joplin Server supports notebook sharing between users.
+- Whether Joplin Server Business includes a web app (not listed on the plans page; not confirmed absent) [J6].
+- Current price/tier required for Logseq DB sync/RTC, and whether RTC data is end-to-end encrypted.
+- Whether Logseq has any non-beta release after the 0.10.x line.
+- Whether Trilium sync traffic/storage is encrypted beyond protected notes.
+- Status of Trilium multi-user work (PR #7441); whether an official Trilium iOS app exists.

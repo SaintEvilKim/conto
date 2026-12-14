@@ -1,160 +1,114 @@
-# Note-taking apps for a small team (3-10): Joplin, Logseq, Trilium
+# RES-0001: Joplin vs Logseq vs Trilium Notes (small-team view)
 
-Research date: 2026-12-14. GitHub release pages show day and month only. Years come from asset timestamps or post dates, as noted. `[inference]` marks my own interpretation.
+Research date: 2026-12-14. Every fact line ends with the URL it came from. Lines marked `[inference]` are my reading, not a source statement. Release dates on GitHub release pages show day/month only; the year 2026 comes from asset timestamps on the same page.
 
-## Joplin
+## 1. Joplin
 
-- **License:** The code is AGPL-3.0-or-later. Subfolders with their own LICENSE are excepted. The "Joplin" name is an EU trademark, and the logos are all rights reserved. https://raw.githubusercontent.com/laurent22/joplin/dev/LICENSE
-- **Joplin Server license:** "JOPLIN SERVER PERSONAL USE LICENSE" v1 (2021-12-21). "Personal non-commercial purposes only" unless the licensor authorises otherwise in writing. Commercial use needs prior written authorisation. https://github.com/laurent22/joplin/blob/dev/packages/server/LICENSE.md
-- **Maintenance:** Latest stable is v3.7.24 (19 Nov 2026). Pre-release is v3.8.4 (26 Nov). Earlier releases: v3.7.22 (28 Oct) and v3.7.21 (25 Sep). Actively maintained. https://github.com/laurent22/joplin/releases
-- **Collaboration:** Notebook sharing is documented for Joplin Cloud. Recipients accept the share on their next sync, and changes are visible to everyone with access. https://joplinapp.org/help/apps/share_notebook
-- **Permissions:** The Joplin Cloud Teams plan offers "Can view" and "Can view and edit". The FAQ on the same page says recipients currently have full read/write/delete access. These two statements conflict. https://joplinapp.org/help/apps/share_notebook
-- **Sharing limits:** Mobile and CLI users can edit shared notebooks but cannot start a share. https://joplinapp.org/help/apps/share_notebook
-- **Real-time editing:** Not documented. Sharing works through sync. https://joplinapp.org/help/apps/share_notebook
-- **Self-hosting:** Joplin Server runs on Docker, uses SQLite by default or PostgreSQL, and has an admin Users page for creating accounts. https://github.com/laurent22/joplin/blob/dev/packages/server/README.md
-- **Sync targets:** Joplin Cloud, Nextcloud, S3, WebDAV, Dropbox, OneDrive, and the local filesystem. https://joplinapp.org/help/apps/sync
-- **E2EE:** Sync supports end-to-end encryption. https://joplinapp.org/help/ (links to https://joplinapp.org/help/apps/sync/e2ee, which I did not open)
-- **E2EE with sharing:** Both parties must enable E2EE. Desktop v3.7.23+ adds a "Verify public key" button for shares. https://joplinapp.org/help/apps/share_notebook
-- **Data model:** Notes are Markdown, organised in notebooks with tags. https://github.com/laurent22/joplin
-- **Import:** ENEX (Evernote), Markdown files or folders, and OneNote zip. https://joplinapp.org/help/apps/import_export
-- **Export:** JEX (keeps tags and timestamps), RAW, HTML, and PDF. https://joplinapp.org/help/apps/import_export
-- **Web clipper:** Saves web pages and screenshots from Firefox and Chrome. The Joplin desktop app must be running. https://joplinapp.org/help/apps/clipper
-- **Source URL on clips:** The clipper docs do not say whether the source URL is saved with the note. https://joplinapp.org/help/apps/clipper
-- **Backlinks:** No built-in backlinks were found in the docs I read. Third-party plugins exist, such as Backlinks Navigator and Easy Backlinks. https://joplinapp.org/plugins/plugin/com.bwat47.joplin-backlinks-navigator/ , https://joplinapp.org/plugins/plugin/com.tuibyte.EasyBacklinks/
-- **Platforms:** Windows, Linux, macOS, Android, and iOS. https://github.com/laurent22/joplin
-- **Risks for team use:**
-  - Sharing depends on Joplin Cloud. The docs I read do not cover sharing on self-hosted Joplin Server.
-  - The Server license bars commercial use without written permission. This matters for a company team. [inference]
-  - There is no real-time co-editing.
+| # | Topic | Fact | Source |
+|---|---|---|---|
+| J1 | License | Repository code is AGPL-3.0-or-later, except subdirectories with their own LICENSE file; logos/icons are not open source. | https://raw.githubusercontent.com/laurent22/joplin/dev/LICENSE |
+| J2 | License | `packages/server` (Joplin Server) has its own license file. | https://raw.githubusercontent.com/laurent22/joplin/dev/LICENSE |
+| J3 | License | Joplin Server is under the "Joplin Server Personal Use License (v.1, 21 December 2021)": personal non-commercial use only; commercial use needs written permission from the licensor. | https://raw.githubusercontent.com/laurent22/joplin/dev/packages/server/LICENSE.md |
+| J4 | Maintenance | Latest stable release v3.7.24 (19 Nov 2026); pre-release v3.8.4 (26 Nov 2026). | https://github.com/laurent22/joplin/releases |
+| J5 | Platforms | Windows, macOS, Linux, Android, iOS; web clipper for Firefox and Chrome. | https://joplinapp.org/help/ |
+| J6 | Platforms | A web app is included in Joplin Cloud Basic, Pro, Pro 100 GB and Teams; the comparison table does not list it for Server Business. | https://joplinapp.org/plans/ |
+| J7 | Sync | Sync targets: Joplin Cloud, Nextcloud, S3, WebDAV, Dropbox, OneDrive, local filesystem. | https://joplinapp.org/help/apps/sync/ |
+| J8 | Sync | Joplin Server can be self-hosted via Docker; SQLite for testing, PostgreSQL for production; admin can create multiple users. | https://github.com/laurent22/joplin/blob/dev/packages/server/README.md |
+| J9 | E2EE | E2EE covers notes, notebooks, tags and attachments; enabled manually; master key protected by a password that cannot be recovered if forgotten. | https://joplinapp.org/help/apps/sync/e2ee |
+| J10 | E2EE | Enabling E2EE re-sends all data (slow initial setup); enabling on several devices at once can create multiple keys. | https://joplinapp.org/help/apps/sync/e2ee |
+| J11 | Collaboration | Notebook sharing: started from desktop app only; recipients accept the invitation; mobile/CLI users can view and edit shared notebooks but cannot start a share. The help page names Joplin Cloud as the sharing backend. | https://joplinapp.org/help/apps/share_notebook |
+| J12 | Collaboration | Default share permission is full read/write/delete; read-only ("Can view") needs the Teams plan. Sharing works with E2EE if both sides have E2EE enabled. | https://joplinapp.org/help/apps/share_notebook |
+| J13 | Collaboration / cost | Joplin Cloud Teams: EUR 7.99/user/month (or 80.28/user/year), 50 GB, minimum 2 users, share permissions and multi-user management. Share-a-notebook is not in Basic. | https://joplinapp.org/plans/ |
+| J14 | Collaboration / cost | Joplin Server Business (self-hosted, for organisations): EUR 40 / 35 / 30 per user per year for 2-10 / 11-50 / 51+ users. | https://joplinapp.org/plans/ |
+| J15 | Collaboration | Server Business features: teams, notebook sharing with edit/view permissions, publishing notes, email-to-note, E2EE; 14-day free trial; PostgreSQL 16.8+ recommended. | https://joplinapp.org/help/apps/joplin_server_business |
+| J16 | Data format | Notes are Markdown; offline-first, all data kept on the device. | https://joplinapp.org/help/ |
+| J17 | Extensibility | Plugins and themes; users can write their own. | https://joplinapp.org/help/ |
+| J18 | Limitation | For a company team, the free self-hosted Joplin Server is not licensed for commercial use (see J3); the paid options are Cloud Teams or Server Business. `[inference from J3, J13, J14]` | https://raw.githubusercontent.com/laurent22/joplin/dev/packages/server/LICENSE.md |
 
-## Logseq
+## 2. Logseq
 
-- **License:** AGPL-3.0. https://github.com/logseq/logseq
-- **Project split (24 Apr 2026):**
-  - The project split into "Logseq OG", for file-based Markdown graphs, and "Logseq", for database graphs. The DB version is the main product going forward.
-  - OG gets maintenance (security fixes, Electron upgrades) but no new features.
-  - There is no forced migration.
-  - https://logseq.io/p/e3YDyX5AYr
-- **Maintenance:** The DB version is still beta.
-  - Latest release is "Desktop APP 2.0.4 (Beta Testing)" (4 Dec 2026). Earlier: 2.0.3 (3 Dec), 2.0.2 (7 Oct), and 2.0.1, the first 2.0 beta (13 Jul).
-  - Nightly builds continue, for example 20261213.
-  - https://github.com/logseq/logseq/releases
-- **OG line:** The latest file-based release I saw is Beta 0.10.15, dated "Dec 1st, 2025" in its title. https://github.com/logseq/logseq/releases/tag/0.10.15
-- **Stability warning:** The README says the DB version is beta and the new mobile app and RTC are alpha. It warns that "data loss is possible" and recommends regular SQLite backups. https://github.com/logseq/logseq
-- **Collaboration:** For DB graphs, Logseq Sync supports real-time collaboration between users. https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-- **Paid and self-hostable:** Sync is a paid feature (sponsor or backer tiers) and can be self-hosted. https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-- **Sync invites:** The April 2026 post says new Sync invites went to Open Collective sponsors at $15/month. https://logseq.io/p/e3YDyX5AYr
-- **Access tokens:** 2.0.4 adds graph-scoped access tokens for self-hosted graphs. https://github.com/logseq/logseq/releases/tag/2.0.4
-- **Permission model:** I found no documented roles (for example read-only users) for synced graphs. See Gaps.
-- **E2EE:** Sync is end-to-end encrypted with a user-set encryption password, and data is encrypted on the device. https://logseq.io/p/e3YDyX5AYr , https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-- **File-graph sync:** Not covered by Logseq Sync for DB graphs. Community posts mention Git, Syncthing, or cloud folders. This is a community source only. https://discuss.logseq.com/t/seflhosted-logseq-db-synching/34537 (not opened)
-- **Data model:** Logseq is an outliner where pages and blocks are "nodes" referenced with `[[ ]]`.
-  - The OG version supports Markdown and Org-mode files. https://github.com/logseq/logseq
-  - DB graphs are SQLite. They have typed properties (Text, Number, Date, Url, Node, and more) and tags that act as classes with inherited properties. https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-- **Import/export:**
-  - Export: SQLite, SQLite+assets zip, EDN, Markdown, and public pages.
-  - Import: SQLite, EDN, and file graph to DB graph.
-  - Markdown export drops block properties and timestamps, so it is not a full backup.
-  - https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-- **Citations:** Nodes show linked and unlinked references (backlinks). A typed Url property and Node properties can hold sources. https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-- **Web clipper:** No official web clipper was found. See Gaps.
-- **Platforms:**
-  - Desktop (Electron) and a web version at app.logseq.com. https://github.com/logseq/logseq
-  - The DB mobile app is invite-only on iOS, and Android is not yet open for alpha. https://raw.githubusercontent.com/logseq/docs/master/db-version.md
-  - The April post says both products will come to iOS and Android. https://logseq.io/p/e3YDyX5AYr
-- **Risks for team use:**
-  - The DB version is beta and RTC and mobile are alpha, with data-loss warnings.
-  - Sync and collaboration are paid or invite-gated.
-  - The product split means choosing between OG (no new features) and DB (beta).
-  - DB-graph Markdown export is lossy.
+| # | Topic | Fact | Source |
+|---|---|---|---|
+| L1 | License | AGPL-3.0. | https://github.com/logseq/logseq |
+| L2 | Maintenance | Releases page "Latest" is Desktop APP 2.0.4 (Beta Testing), 04 Dec 2026; a nightly build was published 13 Dec 2026. | https://github.com/logseq/logseq/releases |
+| L3 | Maintenance | The newest file-based (0.10.x) build shown is 0.10.15 (01 Dec 2026), also labeled "Beta Testing". No non-beta release was shown on the page. | https://github.com/logseq/logseq/releases |
+| L4 | Status | README: the DB version is in beta; the new mobile app and RTC (real-time collaboration) are in alpha; "data loss is possible", backups recommended. | https://github.com/logseq/logseq |
+| L5 | Status | Open Collective update 13 Jul 2026: "Logseq DB beta and RTC sync are ready for all active monthly backers." | https://opencollective.com/logseq/updates |
+| L6 | Status | Native iOS app testing announced 20 Oct 2026; native Android testing announced 4 Nov 2026. | https://opencollective.com/logseq/updates |
+| L7 | Platforms | Desktop app, web app (app.logseq.com), mobile apps; Docker web-app guide. | https://github.com/logseq/logseq |
+| L8 | Data format | Core app works on Markdown and Org-mode files; DB graphs are a newer storage model with SQLite backups mentioned. | https://github.com/logseq/logseq |
+| L9 | Data format | 2.0.3 release notes mention importing a file graph or plain Markdown folder into a DB graph. | https://github.com/logseq/logseq/releases |
+| L10 | Sync (file graphs) | Logseq Sync: paid feature for active Open Collective contributors at $5 or $15/month; BETA; Desktop, Android, iOS (not Web); up to 10 graphs; opt-in per graph. | https://raw.githubusercontent.com/logseq/docs/master/pages/Logseq%20Sync.md |
+| L11 | E2EE (file graphs) | Logseq Sync graphs are end-to-end encrypted with a per-graph password using age; file contents, names and paths encrypted; data stored on AWS. | https://raw.githubusercontent.com/logseq/docs/master/pages/Logseq%20Sync.md |
+| L12 | Collaboration (file graphs) | Logseq Sync does not support syncing with other users. | https://raw.githubusercontent.com/logseq/docs/master/pages/Logseq%20Sync.md |
+| L13 | Collaboration (DB) | RTC can sync DB graphs across devices or for collaboration; alpha per README, released to active monthly backers per the Jul 2026 update. | https://github.com/logseq/logseq |
+| L14 | E2EE (DB) | 2.0.4 notes mention saving passwords for "encrypted graphs" in the OS keychain. | https://github.com/logseq/logseq/releases |
+| L15 | Extensibility | Plugin API (docs at plugins-doc.logseq.com) plus plugin and theme ecosystem. | https://github.com/logseq/logseq |
+| L16 | Limitation | Self-hosted sync for the DB version: community members said in Dec 2025 that none exists and open-sourcing the sync server was "still very tentative" (no team member posted). | https://discuss.logseq.com/t/seflhosted-logseq-db-synching/34537 |
+| L17 | Limitation | For a small team, multi-user collaboration depends on the beta/alpha DB version plus paid backer access; the stable-ish file version has no multi-user sync. `[inference from L4, L5, L12, L13]` | https://github.com/logseq/logseq |
 
-## Trilium Notes (TriliumNext)
+## 3. Trilium Notes (TriliumNext)
 
-- **License:** AGPL-3.0. The repo copyright reads "2017-2026 zadam, Elian Doran, and other contributors". https://github.com/zadam/trilium
-- **Repo status:**
-  - Development is at TriliumNext/Trilium, with lead developer Elian Doran (eliandoran). https://github.com/TriliumNext/Trilium/releases
-  - Opening https://github.com/zadam/trilium returns the TriliumNext README and content, not an archived original repo. `[inference]` The original repo now redirects to the TriliumNext repo.
-  - Only a search snippet, not a page I opened, says the repo was transferred and the project would regain the name "Trilium". See Gaps.
-- **Maintenance:** Latest release is v0.108.1 (11 Dec 2026), a maintenance release with two security fixes for shared notes and safe import. Earlier: v0.108.0 (29 Nov, first stable Android release), v0.107.0 (8 Nov, sync protocol bump), and v0.106.1 (23 Oct, security). Very active. https://github.com/TriliumNext/Trilium/releases
-- **Migrating from zadam:** Versions up to v0.90.4 can sync with zadam's last release, v0.63.7. Later versions cannot, so upgrade the desktop app and server together. https://github.com/TriliumNext/Trilium
-- **Collaboration:** Trilium is single-user. The FAQ says multi-user collaboration has been requested but is being resisted, and that "the assumption that only single person has access to the app simplifies many things". https://docs.triliumnotes.org/user-guide/faq
-- **Multi-user attempt:** Community PR #7441 ("add multi-user support": roles, permissions, sync filtering) was closed unmerged on 17 Nov 2025. https://github.com/TriliumNext/Trilium/pull/7441
-- **Publishing:** Notes can be published read-only to the public internet. https://github.com/TriliumNext/Trilium
-- **Login:** Supports OpenID and TOTP. https://github.com/TriliumNext/Trilium
-- **Sync:** Requires a self-hosted sync/web server, which can run on Docker. General cloud-folder sync is not supported. https://docs.triliumnotes.org/user-guide/faq , https://github.com/TriliumNext/Trilium
-- **Hosted options:** Third-party hosting services exist. https://github.com/TriliumNext/Trilium
-- **Encryption:** Protected notes encrypt the title, content, images, and attachments. The tree structure, metadata, and attributes are not encrypted. https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes
-- **Encryption details:**
-  - Uses AES-128-CBC with scrypt key stretching. https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes
-  - A developer security page reportedly names AES-256-CBC. I did not open it, so I trust the user-guide page I read. https://docs.triliumnotes.org/developer-guide/architecture/security
-  - This is per-note encryption, not whole-database E2EE. [inference]
-- **Data model:**
-  - A deep hierarchical tree where one note can be cloned into several places.
-  - Note types: WYSIWYG text, code, Markdown, canvas, mind map, relation map, and others.
-  - Collections can show notes as a table, Kanban board, calendar, and more.
-  - https://github.com/TriliumNext/Trilium , https://raw.githubusercontent.com/TriliumNext/Trilium/main/README.md
-- **Attributes:**
-  - Labels (`#`) hold searchable metadata. Relations (`~`) point to other notes.
-  - Inheritable attributes apply to child notes.
-  - Promoted attributes act as form fields.
-  - https://docs.triliumnotes.org/user-guide/advanced-usage/attributes
-- **Import/export:** Imports from OneNote, Notion, Evernote, Google Keep, Obsidian, and more. Supports Markdown import/export and print or PDF export. https://github.com/TriliumNext/Trilium
-- **Web clipper:** Officially supports Firefox (Manifest v2) and Chrome (Manifest v3). It saves selections, whole pages, screenshots, PDFs, bookmarks, and tab link lists. https://docs.triliumnotes.org/user-guide/setup/web-clipper
-- **Clipper source URL:** PDFs store the source in a `#pageUrl` label. The page does not say this for page or screenshot clips. https://docs.triliumnotes.org/user-guide/setup/web-clipper
-- **Backlinks:** Maintained automatically and read-only. They include internal links and user relations such as `~author`, with excerpts for about the first 50 sources. https://docs.triliumnotes.org/user-guide/note-types/text/links/backlinks
-- **Platforms:**
-  - Desktop for Windows, macOS, and Linux.
-  - A self-hosted server with a browser UI.
-  - An official Android app (first stable release in v0.108.0).
-  - Other devices use the mobile web interface. iOS is third-party only (Trinote).
-  - https://github.com/TriliumNext/Trilium , https://github.com/TriliumNext/Trilium/releases
-- **Risks for team use:**
-  - No multi-user accounts or permissions. A team would have to share one login. [inference]
-  - Sync needs a self-hosted server, and the desktop app and server versions must match.
-  - Frequent releases include sync-protocol bumps, so every client must upgrade together.
-  - The README positions Trilium as a tool for "personal knowledge bases".
+| # | Topic | Fact | Source |
+|---|---|---|---|
+| T1 | License | AGPL-3.0 (version 3 or later); copyright "zadam, Elian Doran, and other contributors". | https://github.com/TriliumNext/Trilium |
+| T2 | Original vs fork | zadam created Trilium and handed the project over to the community; TriliumNext opens existing zadam data and upgrades the database on first start. | https://github.com/TriliumNext/Trilium |
+| T3 | Original vs fork | Versions up to v0.90.4 can sync with zadam's last release v0.63.7; later versions cannot. | https://github.com/TriliumNext/Trilium |
+| T4 | Original vs fork | Opening github.com/zadam/trilium showed the same README content and commit count (46,065) as TriliumNext/Trilium, i.e. it appears to resolve to the community repo. `[inference]` | https://github.com/zadam/trilium |
+| T5 | Maintenance | Latest release v0.108.1 (11 Dec 2026); v0.108.0 (29 Nov 2026); nightly builds also offered. | https://github.com/TriliumNext/Trilium/releases |
+| T6 | Platforms | Desktop: Windows, macOS, Linux; self-hosted server (incl. Docker); official Android app; mobile web interface; third-party iOS/Android client (Trinote); web access via server (latest Chrome/Firefox). | https://github.com/TriliumNext/Trilium |
+| T7 | Sync | Offline-first clients sync with a central sync server (star topology); two desktops can also sync directly. | https://docs.triliumnotes.org/user-guide/setup/synchronization |
+| T8 | Sync | Only a sync/web server is supported; Dropbox, Google Drive, OneDrive are unsuitable and can corrupt the database. | https://docs.triliumnotes.org/user-guide/faq |
+| T9 | Data format | Notes are stored in an SQLite database, not flat files. | https://docs.triliumnotes.org/user-guide/faq |
+| T10 | Encryption | Per-note "protected notes": AES-128-CBC, key derived with scrypt; titles, content, images and attachments encrypted; note structure, metadata and attributes are not. | https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes |
+| T11 | Encryption | Unprotected notes are stored unencrypted in backups and on the sync server. | https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes |
+| T12 | Collaboration | FAQ: designed for a single user; maintainer resists multi-user because scripting would become an XSS hole. | https://docs.triliumnotes.org/user-guide/faq |
+| T13 | Collaboration | Workaround in FAQ: run separate processes with separate data directories and ports. | https://docs.triliumnotes.org/user-guide/faq |
+| T14 | Sharing | Server can publish notes (and subtrees) as public read-only pages; optional login via `#shareCredentials`; protected notes cannot be shared; several note types unsupported. | https://docs.triliumnotes.org/user-guide/advanced-usage/sharing |
+| T15 | Extensibility | Scripting, REST API (ETAPI), MCP server, user themes, third-party scripts/plugins list. | https://github.com/TriliumNext/Trilium |
+| T16 | Auth | OpenID and TOTP login mentioned. | https://github.com/TriliumNext/Trilium |
+| T17 | Limitation | No shared editing between team members; team use means either one shared login or one instance per person plus read-only sharing. `[inference from T12-T14]` | https://docs.triliumnotes.org/user-guide/faq |
 
-## Gaps/unverified
+## Conflicts between sources
 
-- Joplin: whether self-hosted Joplin Server (not Cloud) supports notebook sharing. The share_notebook page mentions only Joplin Cloud, and https://joplinapp.org/help/apps/sync/server/ returned 404.
-- Joplin: Cloud Teams pricing and seat limits (not checked). Whether clipped notes store the source URL (not documented on the page I read).
-- Joplin: an official web app (not found in the sources I read).
-- Logseq: Sync pricing beyond "$15/month sponsors", seat limits, and whether self-hosted sync is free.
-- Logseq: details of the permission or role model for shared graphs.
-- Logseq: an official web clipper (none found).
-- Logseq: whether two-way Markdown and DB sync has shipped. The only source is a 16 May 2026 forum post saying it was in development, which I did not open.
-- Logseq: exact current Android availability of the DB app. The docs and the April post differ in tense.
-- Trilium: the exact date and wording of zadam's repo transfer and of the "regain the Trilium name" rename. This comes only from search snippets.
-- Trilium: whether multi-user is on any current roadmap after PR #7441 was closed.
-- Trilium: the cipher discrepancy (AES-128 in the user guide vs AES-256 reportedly in the developer doc, which I did not open).
-- Year attribution for releases older than the most recent ones is inferred from GitHub display order and asset timestamps.
+- Logseq RTC status: README says RTC is "alpha" (https://github.com/logseq/logseq); Open Collective (13 Jul 2026) says DB beta and RTC sync are "ready for all active monthly backers" (https://opencollective.com/logseq/updates). I trust both as describing access (backers) vs maturity (alpha); README is the more conservative statement and I would present RTC as early-stage.
+- Logseq Sync pricing for DB/RTC: the file-sync doc says $5 or $15/month backers; a search summary cited third-party sites (Kompozy, Pangea) with conflicting "paid invite-only" vs "free during testing". I did not open those pages and do not rely on them.
+- Joplin Server Business web app: plans page table omits it for Server Business; a third-party review (not opened) reportedly says the same. Treat as "not listed", not "confirmed absent".
+
+## Unverified
+
+- Joplin: whether the free self-hosted Joplin Server supports notebook sharing between users (README did not say; help page names only Joplin Cloud).
+- Joplin: internal local storage format (SQLite database behind Markdown notes) - not confirmed on an opened page.
+- Logseq: exact price/tier currently required for DB sync/RTC; whether RTC data is end-to-end encrypted (only "encrypted graphs" keychain note seen).
+- Logseq: whether any non-beta stable release exists after the 0.10.x line (releases page only showed beta-labeled builds).
+- Logseq: date of the last file-graph Logseq Sync doc update.
+- Trilium: status of multi-user PR #7441 (seen only on a mirror in search results, not opened on GitHub).
+- Trilium: whether sync traffic/storage is end-to-end encrypted beyond protected notes.
+- Trilium: official iOS app (none mentioned; only third-party client).
 
 ## Sources
 
-- https://github.com/laurent22/joplin/releases
 - https://github.com/laurent22/joplin
+- https://github.com/laurent22/joplin/releases
 - https://raw.githubusercontent.com/laurent22/joplin/dev/LICENSE
-- https://github.com/laurent22/joplin/blob/dev/packages/server/LICENSE.md
+- https://raw.githubusercontent.com/laurent22/joplin/dev/packages/server/LICENSE.md
 - https://github.com/laurent22/joplin/blob/dev/packages/server/README.md
 - https://joplinapp.org/help/
-- https://joplinapp.org/help/apps/sync
+- https://joplinapp.org/help/apps/sync/
+- https://joplinapp.org/help/apps/sync/e2ee
 - https://joplinapp.org/help/apps/share_notebook
-- https://joplinapp.org/help/apps/import_export
-- https://joplinapp.org/help/apps/clipper
+- https://joplinapp.org/help/apps/joplin_server_business
+- https://joplinapp.org/plans/
 - https://github.com/logseq/logseq
 - https://github.com/logseq/logseq/releases
-- https://github.com/logseq/logseq/releases/tag/2.0.4
-- https://github.com/logseq/logseq/releases/tag/2.0.1
-- https://github.com/logseq/logseq/releases/tag/0.10.15
-- https://logseq.io/p/e3YDyX5AYr
-- https://raw.githubusercontent.com/logseq/docs/master/db-version.md
+- https://raw.githubusercontent.com/logseq/docs/master/pages/Logseq%20Sync.md
+- https://opencollective.com/logseq/updates
+- https://discuss.logseq.com/t/seflhosted-logseq-db-synching/34537
+- https://discuss.logseq.com/t/logseq-db-changelog/30013
 - https://github.com/TriliumNext/Trilium
 - https://github.com/TriliumNext/Trilium/releases
-- https://raw.githubusercontent.com/TriliumNext/Trilium/main/README.md
 - https://github.com/zadam/trilium
-- https://github.com/TriliumNext/Trilium/pull/7441
 - https://docs.triliumnotes.org/user-guide/faq
-- https://docs.triliumnotes.org/user-guide/advanced-usage/attributes
+- https://docs.triliumnotes.org/user-guide/setup/synchronization
 - https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes
-- https://docs.triliumnotes.org/user-guide/setup/web-clipper
-- https://docs.triliumnotes.org/user-guide/note-types/text/links/backlinks
+- https://docs.triliumnotes.org/user-guide/advanced-usage/sharing

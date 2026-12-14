@@ -15,7 +15,7 @@ and the control tower checks them before you see an answer.
 <p align="center"><a href="README.ko.md">한국어</a></p>
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Conto demo: one request, a brief to the researcher, result contracts with artifacts and evidence, the report-check hook passing each one, the control tower re-reading the result, the final brief" width="900">
+  <img src="assets/demo.gif" alt="Conto demo: one request, a brief table to the researcher, result contracts with artifacts and evidence, the report-check hook passing each one, a brief table to the writer, the control tower's verification table, the final brief" width="900">
 </p>
 <p align="center"><sub>Recorded from a real run, trimmed and sped up; local paths shortened. The run's actual output is in <a href="examples/">examples/</a>.</sub></p>
 
@@ -87,10 +87,11 @@ Copy one agent file and add one row to the team table in `CLAUDE.md`. The hook c
 
 ## Limitations
 
-- **It uses more tokens.** Every hand-off is a separate subagent with its own context, and verification is extra work. The demo run (two teams, 34 web lookups) cost about $1.06 in API usage.
+- **It uses more tokens.** Every hand-off is a separate subagent with its own context, and verification is extra work. The demo run (two teams, 33 web lookups) cost about $1.07 in API usage.
 - **It needs Claude Code.** The agents, hook wiring, and `CLAUDE.md` are Claude Code conventions.
 - **The hook checks shape, not quality.** It knows a file exists, not whether the file is good. That is still the control tower's job, and yours.
-- **The control tower can skip the teams.** On a small request it may just do the work itself. Naming the teams in the request (as in the demo) makes the hand-off reliable.
+- **The rules work only when `CLAUDE.md` is loaded.** Start Claude Code in the project folder and ask which `CLAUDE.md` files it loaded. Early demo runs made from another location did not load it, and their answers had no brief or verification tables.
+- **Rules are instructions, not guarantees.** The control tower is a model following `CLAUDE.md`, so it can still skip a team or a step. The hook checks the teams' reports; the verification table is where you check the control tower.
 - **It started as one person's setup.** This is a generalized version of a structure used day to day for a one-person office. Expect to adjust the rules to your own work.
 
 ## Run the hook tests
