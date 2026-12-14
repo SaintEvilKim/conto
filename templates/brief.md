@@ -1,6 +1,6 @@
 # Brief: <TASK-ID>
 
-The control tower fills every field before a hand-off. Write `unknown` or `none` instead of leaving a field empty or guessing. For long briefs, save this file and pass only its path plus "This file is the brief."
+The control tower copies this whole table into the hand-off prompt and replaces every value. Keep all 14 rows in this order; write `unknown` or `none` instead of deleting a row, leaving it empty, or guessing. For long briefs, save the filled table as a file and pass only its path plus "This file is the brief."
 
 | Field | Value |
 |---|---|
