@@ -1,0 +1,4 @@
+.claude/hooks/report-check.log
+__pycache__/
+*.pyc
+.DS_Store

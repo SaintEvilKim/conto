@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if python3 -c '' </dev/null >/dev/null 2>&1; then PY=python3; else PY=python; fi; \"$PY\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_report.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
