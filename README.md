@@ -21,13 +21,17 @@ and the control tower checks them before you see an answer.
 
 ## Quick start
 
-You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and Python 3 (for the hook).
+You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and Python 3 (for the hook). The hook tries `python3`, then `python`, so a Windows setup where only `python` works is fine.
 
 ```bash
 git clone https://github.com/SaintEvilKim/conto.git my-project
 cd my-project
 claude
 ```
+
+The same three commands work in Windows PowerShell and Git Bash. To keep your own copy on GitHub, click **Use this template** on the repository page, create your repository, and clone that one instead (`git clone https://github.com/<you>/<your-repo>.git my-project`).
+
+First check that the rules are loaded. Ask `Which CLAUDE.md files did you load?` The answer should include this project's `CLAUDE.md` (first heading: "Conto: the control tower"). If it does not, quit and start `claude` again from inside the project folder.
 
 Then ask for something that needs more than one kind of work, for example:
 
@@ -97,10 +101,11 @@ Copy one agent file and add one row to the team table in `CLAUDE.md`. The hook c
 ## Run the hook tests
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v   # macOS, Linux
+python -m unittest discover -s tests -v    # Windows (PowerShell or Git Bash)
 ```
 
-(On Windows, use `python` if `python3` is not available.)
+On Windows, `python3` is often only a Microsoft Store shortcut and fails, so use `python`. The run should end with `OK`.
 
 ## License
 

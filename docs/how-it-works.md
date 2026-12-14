@@ -59,7 +59,8 @@ It uses only the Python standard library. The command in `settings.json` tries `
 Run the tests:
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v   # macOS, Linux
+python -m unittest discover -s tests -v    # Windows (PowerShell or Git Bash)
 ```
 
 ## What the hook does not do

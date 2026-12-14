@@ -21,13 +21,17 @@
 
 ## 빠른 시작
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)와 Python 3(훅용)이 필요합니다.
+[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)와 Python 3(훅용)이 필요합니다. 훅은 `python3`을 먼저 찾고 없으면 `python`을 쓰므로, Windows에서 `python`만 되는 환경도 괜찮습니다.
 
 ```bash
 git clone https://github.com/SaintEvilKim/conto.git my-project
 cd my-project
 claude
 ```
+
+이 세 명령은 Windows PowerShell과 Git Bash에서도 그대로 됩니다. 내 깃허브에 사본을 두려면 저장소 페이지에서 **Use this template**을 눌러 저장소를 만든 뒤, 그 저장소를 같은 방식으로 clone합니다(`git clone https://github.com/<you>/<your-repo>.git my-project`).
+
+먼저 규칙이 실렸는지 확인합니다. `Which CLAUDE.md files did you load?`라고 물어, 답에 이 프로젝트의 `CLAUDE.md`(첫 제목 "Conto: the control tower")가 있어야 합니다. 없으면 종료하고 프로젝트 폴더 안에서 `claude`를 다시 시작합니다.
 
 그다음 두 종류 이상의 일이 필요한 요청을 보냅니다. 예:
 
@@ -97,10 +101,11 @@ Compare 3 open-source note-taking apps for a small team: researcher collects the
 ## 훅 시험 실행
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v   # macOS, Linux
+python -m unittest discover -s tests -v    # Windows (PowerShell or Git Bash)
 ```
 
-(Windows에서 `python3`이 없으면 `python`을 씁니다.)
+Windows에서는 `python3`이 Microsoft Store 바로가기일 뿐이라 실패하는 경우가 많으니 `python`을 씁니다. 실행 결과가 `OK`로 끝나면 됩니다.
 
 ## 라이선스
 
